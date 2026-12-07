@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Task Flow Helper for PR.SOCIAL",
+  "version": "3.1.2",
+  "description": "Runs the Instagram task loop on pr.social: pick the filter, open a task, follow or like, check it, next task.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "power"
+  ],
+  "host_permissions": [
+    "*://*.pr.social/*",
+    "*://*.instagram.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.pr.social/*"
+      ],
+      "js": [
+        "lib.js",
+        "content-pr.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://*.instagram.com/*"
+      ],
+      "js": [
+        "lib.js",
+        "content-ig.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Task Flow Helper for PR.SOCIAL",
+    "default_popup": "popup.html"
+  }
+}
